@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Inter, Playfair_Display} from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
+const PlayfairDisplay = Playfair_Display({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
 });
-
-const geistMono = Geist_Mono({
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',   // for Tailwind
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+});
+const Bricolo = Bricolage_Grotesque({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -25,9 +32,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${PlayfairDisplay.variable} ${Bricolo.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className={Bricolo.className}>{children}</body>
     </html>
   );
 }
