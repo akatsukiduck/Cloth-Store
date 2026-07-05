@@ -35,15 +35,12 @@ const Nav = () => {
             />
             <span className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500">⌘K</span>
           </div>
-
-          <button className="hover:scale-110 transition">
-            <img width="28" height="28" src="https://img.icons8.com/ios-filled/50/ffffff/heart.png" alt="wishlist" />
-          </button>
-          
-          <button className="hover:scale-110 transition relative">
-            <img width="28" height="28" src="https://img.icons8.com/ios-filled/50/ffffff/shopping-bag.png" alt="cart" />
-            <div className="absolute -top-1 -right-1 w-5 h-5 bg-blue-500 rounded-full text-xs flex items-center justify-center">3</div>
-          </button>
+          <Link href="/Cart">
+              <button className="hover:scale-110 transition relative">
+                <img width="28" height="28" src="https://img.icons8.com/ios-filled/50/ffffff/shopping-bag.png" alt="cart" />
+                {/*<div className="absolute -top-1 -right-1 w-5 h-5 bg-blue-500 rounded-full text-xs flex items-center justify-center">3</div>*/}
+              </button>
+          </Link>
         </div>
       </div>
     </nav>

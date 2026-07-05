@@ -1,3 +1,5 @@
+"use client";
+
 import Nav from "./Nav";
 import Body from "./Body";
 import Products from "./products";

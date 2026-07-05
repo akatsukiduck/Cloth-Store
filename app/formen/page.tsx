@@ -1,6 +1,30 @@
+"use client";
 import Nav from "../Nav";
+import { productsList } from "../products";   // Import from Products.tsx
 
 const ForMen = () => {
+  // Filtering for Men
+  const menProducts = productsList.filter(product => product.isman);
+
+  const HandleBag = (product: any) => {
+    let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+    const cartItem = { ...product, quantity: 1 };
+
+    const existing = cart.find((item: any) => item.id === cartItem.id);
+    if (existing) {
+        existing.quantity += 1;
+    } else {
+        cart.push(cartItem);
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    setTimeout(() => {
+        window.dispatchEvent(new Event('storage'));
+    }, 100);
+  };
+
   return (
     <div className="bg-zinc-950 text-white min-h-screen">
       <Nav />
@@ -45,7 +69,7 @@ const ForMen = () => {
         </div>
       </div>
 
-      {/* Featured Grid */}
+      {/* Featured Grid - unchanged */}
       <div className="max-w-7xl mx-auto px-6 py-20">
         <div className="flex justify-between items-end mb-12">
           <h2 className="text-5xl font-bold tracking-tight">Signature Pieces</h2>
@@ -100,6 +124,52 @@ const ForMen = () => {
                 <p className="text-sm text-zinc-400">Raw &amp; refined</p>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Man Products Section with Filtering */}
+        <div className="mt-16">
+          <h2 className="text-5xl font-bold my-8 tracking-tight">Man Products</h2>
+          
+          <div className="flex gap-5 flex-wrap">
+            {menProducts.length > 0 ? (
+              menProducts.map((product) => (
+                <div
+                  key={product.id}
+                  className="group min-w-[320px] snap-start bg-zinc-900 rounded-3xl overflow-hidden border border-white/5 hover:border-blue-500/30 transition-all duration-500 hover:-translate-y-3"
+                >
+                  <div className="relative h-80 overflow-hidden">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    />
+                    <div className="absolute top-4 right-4 bg-black/70 px-4 py-1 rounded-full text-sm">
+                      New
+                    </div>
+                  </div>
+
+                  <div className="p-6">
+                    <h3 className="text-2xl font-semibold">{product.name}</h3>
+                    <p className="text-zinc-400 mt-1">{product.description}</p>
+
+                    <div className="mt-6 flex justify-between items-end">
+                      <div>
+                        <span className="text-3xl font-bold">${product.price}</span>
+                      </div>
+                      <button
+                        onClick={() => HandleBag(product)}
+                        className="bg-white text-black px-8 py-3 rounded-2xl font-medium hover:bg-blue-500 hover:text-white transition-all active:scale-95"
+                      >
+                        Add to Bag
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <h1 className="text-2xl text-zinc-400">NO data found</h1>
+            )}
           </div>
         </div>
       </div>
